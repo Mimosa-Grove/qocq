@@ -1,0 +1,90 @@
+# .tangled/workflows/ci.yml - the repository gate on Tangled.
+# The microVM installs the pinned OCaml and Rocq toolchain and Quint, then
+# builds the emitter, regenerates the committed artefact trees byte for byte
+# and compiles the regenerated Rocq files. The last steps lint the opam recipe
+# and install the release tarball in a fresh switch per compiler cell.
+when:
+  - event: ["push", "pull_request", "manual"]
+    branch: ["main"]
+
+engine: microvm
+image: nixos
+
+dependencies:
+  - opam
+  - nodejs_20
+  - git
+  - curl
+  - cacert
+  - gnumake
+  - gcc
+  - m4
+  - pkg-config
+  - unzip
+  - bubblewrap
+
+steps:
+  - name: "Install the toolchain"
+    command: |
+      set -eu
+      npm install -g @informalsystems/quint@0.34.0
+      test "$(quint --version)" = "0.34.0"
+      opam init --disable-sandboxing --bare --no-setup --yes
+      opam switch create 5.3.0 --yes
+      eval "$(opam env --switch=5.3.0 --set-switch)"
+      opam install --yes dune.3.25.0 yojson rocq-prover.9.0.0
+      test "$(dune --version)" = "3.25.0"
+      test "$(ocamlopt -version)" = "5.3.0"
+
+  - name: "Build, regenerate and compile"
+    command: |
+      set -eu
+      eval "$(opam env --switch=5.3.0 --set-switch)"
+      dune build
+      rocq compile -Q lib "" lib/quint_semantics.v
+      ./_build/default/bin/main.exe emit --check --out test/golden test/fixtures/invariant-basics.qnt
+      ./_build/default/bin/main.exe emit --check --strengthen test/refusals/companion-missing-strength.qnt --out test/strengthened test/refusals/companion-missing.qnt
+      rocq compile -Q lib "" test/golden/invariant_basics.v
+      rocq compile -Q lib "" test/strengthened/companion_missing.v
+      echo "END-MARKER-CI gate pass"
+
+  - name: "opam lint"
+    command: |
+      set -eu
+      opam lint --strict qocq.opam
+      echo "END-MARKER-OPAM-LINT pass"
+
+  - name: "opam mimic, lower-bounds cell"
+    command: |
+      set -eu
+      export OPAMROOT="$PWD/.ci-opam-mimic-lower"
+      opam init --disable-sandboxing --bare --no-setup --yes
+      opam switch create mimic-lower 5.3.0 --yes
+      eval "$(opam env --switch=mimic-lower --set-switch)"
+      test "$(ocamlopt -version)" = "5.3.0"
+      opam install --yes dune.3.25.0 yojson.3.0.0
+      opam pin add --no-action --yes qocq "https://github.com/Mimosa-Grove/qocq/archive/refs/tags/0.1.0.tar.gz"
+      opam install --yes qocq --with-test
+      test "$(qocq --version)" = "0.1.0"
+      rocq compile -Q lib "" lib/quint_semantics.v
+      qocq emit --check --out test/golden test/fixtures/invariant-basics.qnt
+      qocq emit --check --strengthen test/refusals/companion-missing-strength.qnt \
+        --out test/strengthened test/refusals/companion-missing.qnt
+      echo "END-MARKER-OPAM-MIMIC-lower-bounds pass"
+
+  - name: "opam mimic, latest cell"
+    command: |
+      set -eu
+      export OPAMROOT="$PWD/.ci-opam-mimic-latest"
+      opam init --disable-sandboxing --bare --no-setup --yes
+      opam switch create mimic-latest 5.7.0 --yes
+      eval "$(opam env --switch=mimic-latest --set-switch)"
+      test "$(ocamlopt -version)" = "5.7.0"
+      opam pin add --no-action --yes qocq "https://github.com/Mimosa-Grove/qocq/archive/refs/tags/0.1.0.tar.gz"
+      opam install --yes qocq --with-test
+      test "$(qocq --version)" = "0.1.0"
+      rocq compile -Q lib "" lib/quint_semantics.v
+      qocq emit --check --out test/golden test/fixtures/invariant-basics.qnt
+      qocq emit --check --strengthen test/refusals/companion-missing-strength.qnt \
+        --out test/strengthened test/refusals/companion-missing.qnt
+      echo "END-MARKER-OPAM-MIMIC-latest pass"

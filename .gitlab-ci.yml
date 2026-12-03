@@ -1,0 +1,107 @@
+# .gitlab-ci.yml - the repository gate.
+# One job installs the pinned OCaml and Rocq toolchain and Quint, then builds
+# the emitter, regenerates the committed artefact trees byte for byte and
+# compiles the regenerated Rocq files. The opam switch is cached.
+stages:
+  - gate
+  - opam
+
+variables:
+  QUINT_VERSION: "0.34.0"
+  QOCQ_TARBALL: "https://gitlab.com/mimosa-grove/qocq/-/archive/0.1.0/qocq-0.1.0.tar.gz"
+  OCAML_VERSION: "5.3.0"
+  DUNE_VERSION: "3.25.0"
+  ROCQ_PACKAGE: "rocq-prover.9.0.0"
+  OPAMROOT: "$CI_PROJECT_DIR/.ci-deps/opam"
+
+cache:
+  key: opam-$OCAML_VERSION-$DUNE_VERSION
+  paths:
+    - .ci-deps/opam
+
+default:
+  image: node:20-bookworm
+  timeout: 120m
+  before_script:
+    # The runner clones as root; git otherwise refuses the checkout when the
+    # job user differs from the clone user.
+    - git config --global --add safe.directory "$CI_PROJECT_DIR"
+    - apt-get update -qq
+    - apt-get install -y -qq --no-install-recommends ca-certificates curl git
+      build-essential diffutils opam m4 pkg-config rsync unzip bubblewrap
+    - npm install -g "@informalsystems/quint@${QUINT_VERSION}"
+    - test "$(quint --version)" = "$QUINT_VERSION"
+    - |
+      if [ ! -d "$OPAMROOT/$OCAML_VERSION" ]; then
+        opam init --disable-sandboxing --bare --no-setup --yes
+        opam switch create "$OCAML_VERSION" --yes
+      fi
+    - eval "$(opam env --switch="$OCAML_VERSION" --set-switch)"
+    - opam install --yes "dune.$DUNE_VERSION" yojson "$ROCQ_PACKAGE"
+    - test "$(dune --version)" = "$DUNE_VERSION"
+    - test "$(ocamlopt -version)" = "$OCAML_VERSION"
+
+gate:
+  stage: gate
+  script:
+    - eval "$(opam env --switch="$OCAML_VERSION" --set-switch)"
+    - dune build
+    - rocq compile -Q lib "" lib/quint_semantics.v
+    - ./_build/default/bin/main.exe emit --check --out test/golden test/fixtures/invariant-basics.qnt
+    - ./_build/default/bin/main.exe emit --check --strengthen test/refusals/companion-missing-strength.qnt --out test/strengthened test/refusals/companion-missing.qnt
+    - rocq compile -Q lib "" test/golden/invariant_basics.v
+    - rocq compile -Q lib "" test/strengthened/companion_missing.v
+    - echo "END-MARKER-CI gate pass"
+
+opam-lint:
+  stage: opam
+  image: node:20-bookworm
+  needs: []
+  cache: []
+  before_script: []
+  script:
+    - git config --global --add safe.directory "$CI_PROJECT_DIR"
+    - apt-get update -qq
+    - apt-get install -y -qq --no-install-recommends ca-certificates curl opam
+    - opam lint --strict qocq.opam
+    - echo "END-MARKER-OPAM-LINT pass"
+
+# A fresh switch per cell, the package pinned from the release tarball, and the
+# installed binary reproducing the committed golden artefacts byte for byte.
+opam-mimic:
+  stage: opam
+  image: node:20-bookworm
+  needs: []
+  cache: []
+  before_script: []
+  timeout: 120m
+  parallel:
+    matrix:
+      - CELL: lower-bounds
+        OCAML_COMPILER: "5.3.0"
+        PREINSTALL: "dune.3.25.0 yojson.3.0.0"
+      - CELL: latest
+        OCAML_COMPILER: "5.5.2"
+        PREINSTALL: ""
+  variables:
+    OPAMROOT: "$CI_PROJECT_DIR/.ci-opam-mimic"
+  script:
+    - git config --global --add safe.directory "$CI_PROJECT_DIR"
+    - apt-get update -qq
+    - apt-get install -y -qq --no-install-recommends ca-certificates curl git
+      build-essential diffutils opam m4 pkg-config rsync unzip bubblewrap
+    - npm install -g "@informalsystems/quint@${QUINT_VERSION}"
+    - test "$(quint --version)" = "$QUINT_VERSION"
+    - opam init --disable-sandboxing --bare --no-setup --yes
+    - opam switch create "mimic-$CELL" "$OCAML_COMPILER" --yes
+    - eval "$(opam env --switch="mimic-$CELL" --set-switch)"
+    - test "$(ocamlopt -version)" = "$OCAML_COMPILER"
+    - if [ -n "$PREINSTALL" ]; then opam install --yes $PREINSTALL; fi
+    - opam pin add --no-action --yes qocq "$QOCQ_TARBALL"
+    - opam install --yes qocq --with-test
+    - test "$(qocq --version)" = "0.1.0"
+    - rocq compile -Q lib "" lib/quint_semantics.v
+    - qocq emit --check --out test/golden test/fixtures/invariant-basics.qnt
+    - qocq emit --check --strengthen test/refusals/companion-missing-strength.qnt
+      --out test/strengthened test/refusals/companion-missing.qnt
+    - echo "END-MARKER-OPAM-MIMIC-$CELL pass"

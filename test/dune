@@ -1,0 +1,3 @@
+(executable
+ (name test_qocq)
+ (libraries qocq_lib))

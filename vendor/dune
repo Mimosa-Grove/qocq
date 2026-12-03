@@ -1,0 +1,6 @@
+; Vendored decoder: quint_parse, ir, ir_decode and sha256.
+; Licence: AGPL-3.0-or-later. Origin and digests: PROVENANCE.md.
+(library
+ (name qocq_vendor)
+ (wrapped false)
+ (libraries yojson unix))

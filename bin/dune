@@ -1,0 +1,5 @@
+(executable
+ (name main)
+ (public_name qocq)
+ (package qocq)
+ (libraries qocq_lib))

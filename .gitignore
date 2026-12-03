@@ -1,0 +1,15 @@
+_build/
+_apalache-out/
+out/
+*.install
+*.vo
+*.vos
+*.vok
+*.glob
+*.aux
+*.lia.cache
+*.timing
+.opam/
+gate-state/
+# the local specification-set copy; not published
+/specs/

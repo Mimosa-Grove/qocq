@@ -1,0 +1,127 @@
+class	probe	verdict	code	result
+canonical-record-body	test/fixtures/canonical-record.qnt	emit	-	pass
+construct-run	test/refusals/run.qnt	emit	-	pass
+construct-site-call-argument	test/fixtures/record-arg-order.qnt	emit	-	pass
+construct-site-call-argument-shared-body	test/fixtures/duplicate-record.qnt	emit	-	pass
+construct-site-draw-element	test/fixtures/declared-set-draw.qnt	emit	-	pass
+construct-site-draw-unresolved	test/refusals/unresolved-draw.qnt	refuse	R-CONSTRUCT	pass
+construct-site-ite-branches	test/fixtures/if-record-branches.qnt	emit	-	pass
+construct-site-record-field-set	test/refusals/partial-record.qnt	refuse	R-CONSTRUCT	pass
+construct-site-record-field-type	test/refusals/wrong-field-type.qnt	refuse	R-CONSTRUCT	pass
+construct-site-record-unknown-field	test/refusals/unknown-field.qnt	refuse	R-CONSTRUCT	pass
+construct-site-set-argument	test/fixtures/declared-set-arg.qnt	emit	-	pass
+construct-site-set-element	test/fixtures/declared-set-var.qnt	emit	-	pass
+construct-site-with-operand	test/fixtures/with-record-literal.qnt	emit	-	pass
+construct-val-set	test/refusals/prop-value.qnt	emit	-	pass
+construct-val-unselected	test/refusals/unselected-val.qnt	emit	-	pass
+decl-action-init	test/fixtures/invariant-basics.qnt	emit	-	pass
+decl-action-named	test/fixtures/invariant-basics.qnt	emit	-	pass
+decl-action-step	test/fixtures/invariant-basics.qnt	emit	-	pass
+decl-invariant	test/fixtures/invariant-basics.qnt	emit	-	pass
+decl-module	test/fixtures/invariant-basics.qnt	emit	-	pass
+decl-nondet-binding	test/fixtures/drawn-init.qnt	emit	-	pass
+decl-observation	synthetic/observation-drive.qnt	emit	-	pass
+decl-plain-def	test/refusals/plain-def.qnt	refuse	R-CONSTRUCT	pass
+decl-pure-def-nullary	test/fixtures/drawn-init.qnt	emit	-	pass
+decl-pure-def-parameterised	test/fixtures/pure-def-params.qnt	emit	-	pass
+decl-pure-val-nullary	test/fixtures/untyped-const.qnt	emit	-	pass
+decl-type-record	test/fixtures/map-record.qnt	emit	-	pass
+decl-type-str	test/fixtures/str-const.qnt	emit	-	pass
+decl-type-sum	test/fixtures/bool-membership.qnt	emit	-	pass
+decl-val-bundle	test/refusals/companion-target.qnt	emit	-	pass
+decl-val-plain	test/refusals/unselected-val.qnt	emit	-	pass
+decl-var	test/fixtures/invariant-basics.qnt	emit	-	pass
+emit-literal-arm-Rec	test/fixtures/str-field-lit.qnt	emit	-	pass
+emit-literal-arm-field	test/refusals/str-label-field.qnt	refuse	R-TYPE-STR-OPEN	pass
+emit-literal-arm-variant	test/refusals/variant-payload.qnt	refuse	R-CONSTRUCT	pass
+emit-literal-arm-with	test/refusals/str-label-only.qnt	refuse	R-TYPE-STR-OPEN	pass
+emit-map-source-consts	test/refusals/map-const.qnt	refuse	R-CONSTRUCT	pass
+emit-map-source-funcs	test/fixtures/map-record.qnt	emit	-	pass
+emit-map-source-types	test/fixtures/rec-map.qnt	emit	-	pass
+emit-map-source-vars	test/refusals/map-var.qnt	refuse	R-CONSTRUCT	pass
+expr-Rec	test/fixtures/map-record.qnt	emit	-	pass
+expr-Set	test/fixtures/set-bool.qnt	emit	-	pass
+expr-actionAll	test/fixtures/operators.qnt	emit	-	pass
+expr-actionAny	test/fixtures/operators.qnt	emit	-	pass
+expr-add	---	covered-by iadd
+expr-and	test/fixtures/operators.qnt	emit	-	pass
+expr-assign	test/fixtures/operators.qnt	emit	-	pass
+expr-contains	test/fixtures/membership-forms.qnt	emit	-	pass
+expr-eq	test/fixtures/operators.qnt	emit	-	pass
+expr-field	test/fixtures/map-record.qnt	emit	-	pass
+expr-ge	---	covered-by igte
+expr-get	test/fixtures/map-record.qnt	emit	-	pass
+expr-gt	---	covered-by igt
+expr-iadd	test/fixtures/operators.qnt	emit	-	pass
+expr-iff	test/fixtures/operators.qnt	emit	-	pass
+expr-igt	test/fixtures/operators.qnt	emit	-	pass
+expr-igte	test/fixtures/operators.qnt	emit	-	pass
+expr-ilt	test/fixtures/operators.qnt	emit	-	pass
+expr-ilte	test/fixtures/operators.qnt	emit	-	pass
+expr-implies	test/fixtures/operators.qnt	emit	-	pass
+expr-imul	test/fixtures/operators.qnt	emit	-	pass
+expr-in	test/fixtures/membership-forms.qnt	emit	-	pass
+expr-inM	---	covered-by in
+expr-ineg	---	covered-by iuminus
+expr-isub	test/fixtures/operators.qnt	emit	-	pass
+expr-ite	test/fixtures/operators.qnt	emit	-	pass
+expr-iuminus	test/fixtures/operators.qnt	emit	-	pass
+expr-le	---	covered-by ilte
+expr-lt	---	covered-by ilt
+expr-mul	---	covered-by imul
+expr-neg	---	covered-by iuminus
+expr-neq	test/fixtures/operators.qnt	emit	-	pass
+expr-not	test/fixtures/operators.qnt	emit	-	pass
+expr-or	test/fixtures/operators.qnt	emit	-	pass
+expr-set	test/fixtures/map-record.qnt	emit	-	pass
+expr-sub	---	covered-by isub
+expr-to	test/refusals/universe-draw.qnt	refuse	R-EXPR-UNIVERSE	pass
+expr-variant	test/refusals/variant-payload.qnt	refuse	R-CONSTRUCT	pass
+expr-with	test/fixtures/rec-update.qnt	emit	-	pass
+shared-fact-action-name	test/fixtures/invariant-basics.qnt	emit	-	pass
+shared-fact-assign-pair	test/fixtures/invariant-basics.qnt	emit	-	pass
+shared-fact-assignment-shape	test/fixtures/invariant-basics.qnt	emit	-	pass
+shared-fact-body-elements	test/fixtures/invariant-basics.qnt	emit	-	pass
+shared-fact-bool-ops	test/fixtures/operators.qnt	emit	-	pass
+shared-fact-bundle-name	test/fixtures/invariant-basics.qnt	emit	-	pass
+shared-fact-cmp-ops	test/fixtures/operators.qnt	emit	-	pass
+shared-fact-decl-lookup	test/fixtures/invariant-basics.qnt	emit	-	pass
+shared-fact-int-ops	test/fixtures/operators.qnt	emit	-	pass
+shared-fact-membership-order	test/fixtures/membership-forms.qnt	emit	-	pass
+shared-fact-membership-spellings	test/fixtures/membership-forms.qnt	emit	-	pass
+shared-fact-opcode-alias	---	covered-by expr-iadd
+shared-fact-phase-names	test/fixtures/invariant-basics.qnt	emit	-	pass
+shared-fact-state-var	test/fixtures/invariant-basics.qnt	emit	-	pass
+shared-fact-strlit-value-set	test/fixtures/str-field-lit.qnt	emit	-	pass
+shared-fact-type-body	test/fixtures/rec-map.qnt	emit	-	pass
+shared-fact-type-resolve	test/refusals/deep-alias.qnt	refuse	R-TYPE-SET-ELEM	pass
+type-bool	test/fixtures/operators.qnt	emit	-	pass
+type-closed-str	test/fixtures/str-const.qnt	emit	-	pass
+type-declared-set	test/fixtures/set-bool.qnt	emit	-	pass
+type-int	test/fixtures/operators.qnt	emit	-	pass
+type-map	test/fixtures/map-record.qnt	emit	-	pass
+type-map-declared-body	test/fixtures/rec-map.qnt	emit	-	pass
+type-map-key-bool	test/fixtures/map-bool-key.qnt	emit	-	pass
+type-map-key-int	test/fixtures/map-record.qnt	emit	-	pass
+type-map-key-record	test/refusals/map-record-key.qnt	refuse	R-CONSTRUCT	pass
+type-map-key-set	test/refusals/map-set-key.qnt	refuse	R-CONSTRUCT	pass
+type-map-key-str	test/refusals/str-key-param.qnt	refuse	R-TYPE-STR-OPEN	pass
+type-map-key-sum	test/fixtures/map-sum.qnt	emit	-	pass
+type-map-value-bool	test/fixtures/map-bool-value.qnt	emit	-	pass
+type-map-value-int	test/fixtures/map-record.qnt	emit	-	pass
+type-map-value-map	test/refusals/map-nested.qnt	refuse	R-CONSTRUCT	pass
+type-map-value-set	test/refusals/map-set-value.qnt	refuse	R-CONSTRUCT	pass
+type-map-value-str	test/refusals/map-str-value.qnt	refuse	R-CONSTRUCT	pass
+type-map-value-sum	test/fixtures/map-sum.qnt	emit	-	pass
+type-nullary-sum	test/fixtures/bool-membership.qnt	emit	-	pass
+type-record	test/fixtures/map-record.qnt	emit	-	pass
+type-str-map-value-open	test/refusals/map-str-value-open.qnt	refuse	R-TYPE-STR-OPEN	pass
+type-str-parameter-closed	test/fixtures/str-param-lit.qnt	emit	-	pass
+type-str-parameter-label-only	test/refusals/str-label-only.qnt	refuse	R-TYPE-STR-OPEN	pass
+type-str-parameter-open	test/refusals/str-parameter.qnt	refuse	R-TYPE-STR-OPEN	pass
+type-str-record-field-closed	test/fixtures/str-field-lit.qnt	emit	-	pass
+type-str-record-field-label-only	test/refusals/str-label-field.qnt	refuse	R-TYPE-STR-OPEN	pass
+type-str-record-field-open	test/refusals/str-record-field.qnt	refuse	R-TYPE-STR-OPEN	pass
+type-str-set-element-closed	test/fixtures/str-set-lit.qnt	emit	-	pass
+type-str-set-element-open	test/refusals/set-of-str.qnt	refuse	R-TYPE-STR-OPEN	pass
+type-str-state-var-closed	test/fixtures/str-const.qnt	emit	-	pass

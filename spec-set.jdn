@@ -1,0 +1,31 @@
+# Qocq specification-set manifest: the external specification set this tree
+# checks against. Licence: AGPL-3.0-or-later.
+# The commit is the last revision that shaped the set; the digests were
+# measured from the file bytes at that commit.
+{:version 1
+ :set-commit "4e0bb2b"
+ :files
+ [{:path "classification-bound.qnt"
+   :sha256 "f7f39c48b4f1f6b16a2d97249369719d60b7c370ea423dadb3f222c5672b8a5c"}
+  {:path "machine-shapes.qnt"
+   :sha256 "481d1e16324aa876237ec8a9fbd6fe87f924f06b3c702f12f3cfb0959a0389a3"}
+  {:path "pin-drift.qnt"
+   :sha256 "731e12e1d3410e249c5fd87423209a6de107cc2f0c401c6bc81c74cab111b826"}
+  {:path "property-selection.qnt"
+   :sha256 "4eebe53fb84446d03af90ef0b79e9b40d8b651633943f4e3599fdfb419a69276"}
+  {:path "refusal-taxonomy.qnt"
+   :sha256 "04747bf1f4de769d5619803a78c6595d1d502efdd3b641e670b700c9bc177fc7"}
+  {:path "report-contract.qnt"
+   :sha256 "65d0dfbe2ebc6306ef397d7ac50ab45991e7c09b133898800deb6b3c32b8808a"}
+  {:path "shape-routing.qnt"
+   :sha256 "3479422f212a7d92ff6230fee484eb59b763b1d6a7c0132bfed9582c8bd8808b"}
+  {:path "00-scope.md"
+   :sha256 "0a1d25e59807cda9428699919a99190889bf1ecd4c960cd9a104f83fd6ed75c9"}
+  {:path "01-contract.md"
+   :sha256 "2f15ce37b8ff3adc985208d56af4fb5e55f65bd7e102c3ccbd649cd3d9182fd7"}
+  {:path "ac-traceability.md"
+   :sha256 "474b9c40b2179cacb7ccd9fb0c4de540bfb0936302e41c9c227de3a5c7d3433d"}
+  {:path "slot-table.md"
+   :sha256 "d8b8050d698d16c2bbde723d2f27f7e5bf386da7b243b0fd1c8351f3996fef02"}
+  {:path "scripts/spec-gate.sh"
+   :sha256 "db6ddbd04c84df535385a98e5a86eff77053e9f2e472164f2091fa94dd4b917e"}]}

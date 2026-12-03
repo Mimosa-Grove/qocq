@@ -1,0 +1,26 @@
+{:version 1
+ :instruments
+ [{:kind "instrument"
+   :path "scripts/census.janet"
+   :sha256 "72d8b12457c5766c9f0655730d4a5222974c984cb74c374d489be64d07ff450f"
+   :pin-home "contract section 9.3"}
+  {:kind "instrument"
+   :path "scripts/family-sweep.janet"
+   :sha256 "953355e98d1c6549ca41dffeadeeeef67d52212d6c477244de0e04efe0670788"
+   :pin-home "manifest"
+   :span-continuations
+   ["the action declaration named `init`"
+    "second declaration named `init`"
+    "`In <draw> <set>` over a `list`"
+    "**Init check.** Attempt `<prop>_counterexample"
+    "emitter writes one pin line per generated statement"
+    "each theorem prints `Closed under the global"]
+   :count-nouns ["conditions" "codes" "fields" "fixtures" "rows" "families"]}
+  {:kind "instrument"
+   :path "scripts/node-classes.janet"
+   :sha256 "9d7d21023e9636cc604c4523680a894e10dc51e6ee78b90384ea1c76775db23d"
+   :pin-home "node-class coverage cell (the rule-coverage charge)"}
+  {:kind "instrument"
+   :path "scripts/contract-drift.janet"
+   :sha256 "6e4f0654f068ba335a32b0e6bb6ab2a1e79a8be968adb146efc99f4dd9ae6f68"
+   :pin-home "contract copy drift check (section 9)"}]}
