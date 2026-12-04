@@ -1,7 +1,7 @@
 # Qocq
 
 Qocq turns a [Quint](https://quint.sh/) specification into a Rocq file that
-the proof checker verifies. A test checks one run of a system. A proof checks
+the proof checker verifies. A test only checks one run of a system. A proof checks
 every run that the specification allows. Qocq provides that second kind of
 assurance for the part of Quint it can translate, and it states when it cannot
 translate something.
@@ -16,7 +16,7 @@ run the specification allows. A checker then compares a recorded trace against
 those facts. Qocq builds the middle link. It turns a written specification into
 kernel-checked code.
 
-Qocq does not trust itself. Each property takes one of five output shapes, and
+Qocq does not trust itself. Each property takes one of five output shapes and
 Qocq chooses the shape by compiling small proof attempts with Rocq. If no
 attempt closes the goal, Qocq writes the statement into a separate obligations
 file and marks it unproved. A proved file never contains an admitted lemma.
@@ -35,7 +35,7 @@ rocq compile -Q lib "" out/type_var.v
 
 The emit writes `out/type_var.v`, `out/type_var.pin` and `out/type_var.report`.
 The pin file records one hash for each generated statement. The report holds
-one line for each entry. The small fixture takes about eight seconds, and the
+one line for each entry. The small fixture takes about eight seconds and the
 progress line on stderr marks the start of the proof search.
 
 ## When Qocq refuses
@@ -115,7 +115,7 @@ quint-audit; see `vendor/PROVENANCE.md`.
 ## Tests
 
 The suite is the project's release check. It needs the Janet runtime with the
-strict runner and the jennystats kit and typed modules. It reads inputs that are
+strict runner and the [jennystats](https://github.com/jennystats) kit and typed modules. It reads inputs that are
 not distributed with this repository. Set these variables before the run:
 
 ```sh
