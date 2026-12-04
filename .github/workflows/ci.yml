@@ -87,7 +87,7 @@ jobs:
             ocaml-compiler: "5.3.0"
             preinstall: "dune.3.25.0 yojson.3.0.0"
           - cell: latest
-            ocaml-compiler: "5.7.0"
+            ocaml-compiler: "5.5.2"
             preinstall: ""
     env:
       QOCQ_TARBALL: "https://github.com/Mimosa-Grove/qocq/archive/refs/tags/0.1.0.tar.gz"
