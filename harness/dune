@@ -1,0 +1,5 @@
+; qocq-gate: the native harness gate. Licence: AGPL-3.0-or-later.
+; Why: one native binary dispatches the ported instruments by name.
+(executable
+ (name qocq_gate)
+ (libraries qocq_vendor unix))

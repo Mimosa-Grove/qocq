@@ -6,7 +6,7 @@ open Qocq_lib
 
 let usage () =
   print_string
-    "qocq 0.1.0 - the Quint to Rocq bridge\n\
+    "qocq 0.2.0 - the Quint to Rocq bridge\n\
      usage: qocq emit [--check] [--out DIR] [--strengthen FILE] SPEC.qnt [NAME ...]\n\
      \       qocq classify SPEC.qnt [NAME ...]\n\
      \       qocq --codes | qocq --version\n"

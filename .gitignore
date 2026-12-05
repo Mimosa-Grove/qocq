@@ -13,3 +13,5 @@ out/
 gate-state/
 # the local specification-set copy; not published
 /specs/
+# the local gate declaration; not published
+cr-gates.jdn

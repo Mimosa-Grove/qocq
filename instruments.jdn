@@ -1,12 +1,12 @@
 {:version 1
  :instruments
  [{:kind "instrument"
-   :path "scripts/census.janet"
-   :sha256 "72d8b12457c5766c9f0655730d4a5222974c984cb74c374d489be64d07ff450f"
+   :path "harness/census.ml"
+   :sha256 "028130a43f43a70c28a65a8d137fedad98722ef5c2d8171cfb62b9f874fa7ffd"
    :pin-home "contract section 9.3"}
   {:kind "instrument"
-   :path "scripts/family-sweep.janet"
-   :sha256 "953355e98d1c6549ca41dffeadeeeef67d52212d6c477244de0e04efe0670788"
+   :path "harness/family_sweep.ml"
+   :sha256 "c798c1ff6222c758b1c6fe661cee21c218c3c481bee7f56101d317739a20d856"
    :pin-home "manifest"
    :span-continuations
    ["the action declaration named `init`"
@@ -17,10 +17,10 @@
     "each theorem prints `Closed under the global"]
    :count-nouns ["conditions" "codes" "fields" "fixtures" "rows" "families"]}
   {:kind "instrument"
-   :path "scripts/node-classes.janet"
-   :sha256 "9d7d21023e9636cc604c4523680a894e10dc51e6ee78b90384ea1c76775db23d"
+   :path "harness/node_classes.ml"
+   :sha256 "b870dc19229707b2cc5ffe88312e0d1b575ba4cab36e407138ebf9322d7b7d5d"
    :pin-home "node-class coverage cell (the rule-coverage charge)"}
   {:kind "instrument"
-   :path "scripts/contract-drift.janet"
-   :sha256 "6e4f0654f068ba335a32b0e6bb6ab2a1e79a8be968adb146efc99f4dd9ae6f68"
+   :path "harness/contract_drift.ml"
+   :sha256 "a5de06f9213afa4ad0edc5b58074ae397323aed1caf79d1fb57639d165fce535"
    :pin-home "contract copy drift check (section 9)"}]}

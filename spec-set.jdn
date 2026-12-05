@@ -1,9 +1,23 @@
 # Qocq specification-set manifest: the external specification set this tree
 # checks against. Licence: AGPL-3.0-or-later.
-# The commit is the last revision that shaped the set; the digests were
-# measured from the file bytes at that commit.
+# The commit is the base revision that shaped the set; the digests were
+# measured from the file bytes at that commit, then re-measured after the
+# 2026-12-05 amendments listed below.
 {:version 1
  :set-commit "4e0bb2b"
+ :amendments
+ [{:date "2026-12-05"
+   :file "slot-table.md"
+   :row "GOT-S14"
+   :change "re-cites harness/census.ml at sha256 028130a4"}
+  {:date "2026-12-05"
+   :file "00-scope.md"
+   :row "D-S8"
+   :change "re-cites harness/census.ml at sha256 028130a4"}
+  {:date "2026-12-05"
+   :file "01-contract.md"
+   :row "section 8"
+   :change "re-cites harness/census.ml at sha256 028130a4"}]
  :files
  [{:path "classification-bound.qnt"
    :sha256 "f7f39c48b4f1f6b16a2d97249369719d60b7c370ea423dadb3f222c5672b8a5c"}
@@ -20,12 +34,12 @@
   {:path "shape-routing.qnt"
    :sha256 "3479422f212a7d92ff6230fee484eb59b763b1d6a7c0132bfed9582c8bd8808b"}
   {:path "00-scope.md"
-   :sha256 "0a1d25e59807cda9428699919a99190889bf1ecd4c960cd9a104f83fd6ed75c9"}
+   :sha256 "682c27e6e7ec2edac3deb3abb4972df5556b313a2c6a3a97792b7706bb9efd00"}
   {:path "01-contract.md"
-   :sha256 "2f15ce37b8ff3adc985208d56af4fb5e55f65bd7e102c3ccbd649cd3d9182fd7"}
+   :sha256 "f655f7d49814f9d1de650336dc71da053d9a69d93cad9b439f65c9965f4c65b1"}
   {:path "ac-traceability.md"
    :sha256 "474b9c40b2179cacb7ccd9fb0c4de540bfb0936302e41c9c227de3a5c7d3433d"}
   {:path "slot-table.md"
-   :sha256 "d8b8050d698d16c2bbde723d2f27f7e5bf386da7b243b0fd1c8351f3996fef02"}
+   :sha256 "5958437d5750606103414ba66cfee66736217cf9d20f01de467360ab2cc5dd8b"}
   {:path "scripts/spec-gate.sh"
    :sha256 "db6ddbd04c84df535385a98e5a86eff77053e9f2e472164f2091fa94dd4b917e"}]}

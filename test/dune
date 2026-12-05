@@ -1,3 +1,4 @@
-(executable
+(test
  (name test_qocq)
- (libraries qocq_lib))
+ (libraries qocq_lib)
+ (deps fixtures/invariant-basics.qnt))

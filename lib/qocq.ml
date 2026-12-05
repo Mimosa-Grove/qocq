@@ -2,7 +2,7 @@
    Why: one Quint specification gains a kernel-checked assurance rung.
    See the acceptance contract for the subset and the refusal table. *)
 
-let version = "0.1.0"
+let version = "0.2.0"
 
 (* The fifteen ranked entry codes of section 5.5, in rank
    order. *)

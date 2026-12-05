@@ -107,16 +107,18 @@ cd qocq
 dune build
 ```
 
-No package manager recipe exists yet, so build from a checkout. Run the
-commands in the opam switch that holds this toolchain. The
+Qocq is not published in an opam repository yet, so build from a checkout.
+Run the commands in the opam switch that holds this toolchain. The
 [Quint](https://github.com/quint-co/quint) decoder is vendored from
 quint-audit; see `vendor/PROVENANCE.md`.
 
 ## Tests
 
-The suite is the project's release check. It needs the Janet runtime with the
-strict runner and the jennystats kit and typed modules. It reads inputs that are
-not distributed with this repository. Set these variables before the run:
+The suite is the project's release check. It builds the tree, compiles the
+semantics module and runs every gate in the native harness. The suite needs
+the OCaml toolchain: dune and the opam switch that holds it. It reads inputs
+that are not distributed with this repository. Set these variables before the
+run:
 
 ```sh
 export QOCQ_CONTRACT=/path/to/contract.md
@@ -124,13 +126,13 @@ export QOCQ_CONTRACT_REF=/path/to/contract.md
 export CORPUS_ROOT=/path/to/quint-corpus/corpus
 export SPEC_SET_DIR=/path/to/specification-set
 export PILOT_DIR=/path/to/pilot-artefacts
-export TRIAD_CHECK=/path/to/triad-check.janet
-# optional. The triad leg is skipped when it is absent
 ./run_tests.sh
 ```
 
-The suite prints `RESULT: pass` and `END-MARKER-QOCQ-SUITE`. It refuses when one
-of the five inputs is absent or a digest differs.
+`QOCQ_OPAM_SWITCH` selects the opam switch and defaults to `qocq`. The
+specification set's gate also needs `quint-audit` 0.2.0 on `PATH`. The suite
+prints `RESULT: pass` and `END-MARKER-QOCQ-SUITE`. It refuses when one of the
+five inputs is absent or a digest differs.
 
 ## Licence
 
