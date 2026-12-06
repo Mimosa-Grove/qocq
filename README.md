@@ -9,7 +9,7 @@ translate something.
 ## The record, prove, use loop
 
 A program records its state snapshots as a trace. That trace is evidence of
-what one run did. Qocq turns a Quint specification into Rocq code, the source
+what one run did. Qocq turns a Quint specification into Gallina code, the
 language of the [Rocq](https://rocq-prover.org/) proof assistant. The Rocq
 kernel checks the proofs Qocq generates, so every proved fact holds for every
 run the specification allows. A checker then compares a recorded trace against
