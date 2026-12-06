@@ -63,9 +63,9 @@ steps:
       eval "$(opam env --switch=mimic-lower --set-switch)"
       test "$(ocamlopt -version)" = "5.3.0"
       opam install --yes dune.3.25.0 yojson.3.0.0
-      opam pin add --no-action --yes qocq "https://github.com/Mimosa-Grove/qocq/archive/refs/tags/0.2.0.tar.gz"
+      opam pin add --no-action --yes qocq "https://github.com/Mimosa-Grove/qocq/archive/refs/tags/0.2.1.tar.gz"
       opam install --yes qocq --with-test
-      test "$(qocq --version)" = "0.2.0"
+      test "$(qocq --version)" = "0.2.1"
       rocq compile -Q lib "" lib/quint_semantics.v
       qocq emit --check --out test/golden test/fixtures/invariant-basics.qnt
       qocq emit --check --strengthen test/refusals/companion-missing-strength.qnt \
@@ -80,9 +80,9 @@ steps:
       opam switch create mimic-latest 5.5.2 --yes
       eval "$(opam env --switch=mimic-latest --set-switch)"
       test "$(ocamlopt -version)" = "5.5.2"
-      opam pin add --no-action --yes qocq "https://github.com/Mimosa-Grove/qocq/archive/refs/tags/0.2.0.tar.gz"
+      opam pin add --no-action --yes qocq "https://github.com/Mimosa-Grove/qocq/archive/refs/tags/0.2.1.tar.gz"
       opam install --yes qocq --with-test
-      test "$(qocq --version)" = "0.2.0"
+      test "$(qocq --version)" = "0.2.1"
       rocq compile -Q lib "" lib/quint_semantics.v
       qocq emit --check --out test/golden test/fixtures/invariant-basics.qnt
       qocq emit --check --strengthen test/refusals/companion-missing-strength.qnt \

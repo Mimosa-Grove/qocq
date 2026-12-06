@@ -1,5 +1,11 @@
 # Release notes
 
+## 0.2.1
+
+The test harness skips the decoder cells when the `quint` binary is not on `PATH`.
+
+Compatibility. No interface change. The committed artefacts change only in the version line of their headers.
+
 ## 0.2.0
 
 Qocq 0.2.0 replaces the Janet test harness with a native OCaml harness. The

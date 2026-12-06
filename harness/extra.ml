@@ -310,7 +310,7 @@ let spec_mirror_run args =
   check "i_pinned: one pin record per pinned statement"
     (List.length pin_lines = List.length !shape_names);
   check "i_header: the emitted header names the spec, stem and version"
-    (line_has "qocq 0.2.0" golden_v
+    (line_has "qocq 0.2.1" golden_v
     && line_has "spec test/fixtures/invariant-basics.qnt" golden_v
     && line_has "Stem: invariant_basics" golden_v);
   let strengthened =

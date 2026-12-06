@@ -8,7 +8,7 @@ stages:
 
 variables:
   QUINT_VERSION: "0.34.0"
-  QOCQ_TARBALL: "https://gitlab.com/mimosa-grove/qocq/-/archive/0.2.0/qocq-0.2.0.tar.gz"
+  QOCQ_TARBALL: "https://gitlab.com/mimosa-grove/qocq/-/archive/0.2.1/qocq-0.2.1.tar.gz"
   OCAML_VERSION: "5.3.0"
   DUNE_VERSION: "3.25.0"
   ROCQ_PACKAGE: "rocq-prover.9.0.0"
@@ -99,7 +99,7 @@ opam-mimic:
     - if [ -n "$PREINSTALL" ]; then opam install --yes $PREINSTALL; fi
     - opam pin add --no-action --yes qocq "$QOCQ_TARBALL"
     - opam install --yes qocq --with-test
-    - test "$(qocq --version)" = "0.2.0"
+    - test "$(qocq --version)" = "0.2.1"
     - rocq compile -Q lib "" lib/quint_semantics.v
     - qocq emit --check --out test/golden test/fixtures/invariant-basics.qnt
     - qocq emit --check --strengthen test/refusals/companion-missing-strength.qnt

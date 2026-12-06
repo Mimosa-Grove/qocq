@@ -52,7 +52,7 @@ let contract_text () =
   | _ -> None
 
 let () =
-  check "version is 0.2.0" (Qocq.version = "0.2.0");
+  check "version is 0.2.1" (Qocq.version = "0.2.1");
   check "twenty-one refusal codes" (List.length Qocq.refusal_codes = 21);
   check "fifteen ranked entry codes" (List.length Qocq.entry_codes = 15);
   check "three construct codes" (List.length Qocq.construct_codes = 3);
@@ -76,12 +76,21 @@ let () =
       check "the contract carries the corpus table"
         (contains req "third-party/quint/bankTest.qnt"));
 
-  (* The vendored decoder smoke cells: the fixture and the three pilots. *)
+  (* The vendored decoder smoke cells: the fixture and the three pilots.
+     The decoder runs quint, so a host without the binary skips these cells;
+     a quint present but failing still fails the cell. *)
+  let quint =
+    match Quint_parse.resolve ~quint:None with
+    | Ok _ -> true
+    | Error _ -> false
+  in
   let fixture = fixture_path () in
   (match Sys.file_exists fixture with
   | false ->
       incr failures;
       Printf.printf "FAIL fixture absent: %s\n" fixture
+  | true when not quint ->
+      Printf.printf "skip decoder cells (no quint on PATH)\n"
   | true -> (
       match Spec.load fixture with
       | Error msg ->
@@ -104,6 +113,8 @@ let () =
 
   (match corpus_root () with
   | None -> Printf.printf "skip corpus decoder cells (no CORPUS_ROOT)\n"
+  | Some _ when not quint ->
+      Printf.printf "skip corpus decoder cells (no quint on PATH)\n"
   | Some root ->
       List.iter
         (fun rel ->
