@@ -130,7 +130,8 @@ export PILOT_DIR=/path/to/pilot-artefacts
 ```
 
 `QOCQ_OPAM_SWITCH` selects the opam switch and defaults to `qocq`. The
-specification set's gate also needs `quint-audit` 0.2.0 on `PATH`. The suite
+specification set's gate also needs `quint-audit` 0.2.2 or later on
+`PATH`. The suite
 prints `RESULT: pass` and `END-MARKER-QOCQ-SUITE`. It refuses when one of the
 five inputs is absent or a digest differs.
 
