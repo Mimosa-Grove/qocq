@@ -97,9 +97,19 @@ one machine and one run pair; they are not a promise for other hardware.
 
 ## Install
 
-Qocq builds with dune and needs at least OCaml 5.3 and the `yojson` library. It also
-needs the Rocq prover, installed as the `rocq-prover` 9.0.0 meta package and
+The opam package is
+[`qocq`](https://github.com/ocaml/opam-repository/tree/master/packages/qocq).
+Version 0.2.1 is in the opam repository:
+
+```sh
+opam install qocq
+```
+
+Qocq needs the Rocq prover, installed as the `rocq-prover` 9.0.0 meta package and
 run as `rocq` 9.3.0, and Quint 0.34.0 on `PATH`.
+
+To build from a checkout instead, you need dune, at least OCaml 5.3 and the
+`yojson` library:
 
 ```sh
 git clone https://github.com/Mimosa-Grove/qocq
@@ -107,7 +117,6 @@ cd qocq
 dune build
 ```
 
-Qocq is not published in an opam repository yet, so build from a checkout.
 Run the commands in the opam switch that holds this toolchain. The
 [Quint](https://github.com/quint-co/quint) decoder is vendored from
 quint-audit; see `vendor/PROVENANCE.md`.
